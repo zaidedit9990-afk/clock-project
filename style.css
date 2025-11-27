@@ -1,22 +1,142 @@
-body {
+* {
     margin: 0;
-    background: rgb(255, 255, 255);
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
     height: 100vh;
     display: flex;
-    align-items: center;
     justify-content: center;
-    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    align-items: center;
+    font-family: Arial Black, sans-serif;
+
+    background: linear-gradient(135deg, #ff00b8, #3500ff, #00eaff);
+    background-size: 400% 400%;
+    animation: bgAnimate 10s infinite alternate ease-in-out;
 }
 
-.clock-box {
-    background:transparent;
-    padding: 25px 40px;
-    border-radius: 10px;
-    box-shadow: 0px 0px 15px rgba(157, 11, 11, 0.6);
+@keyframes bgAnimate {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    100% {
+        background-position: 100% 50%;
+    }
 }
 
-#clock {
-    color:rgb(0, 0, 0);
-    font-size: 50px;
-    letter-spacing: 12px;
+.clock-container {
+    display: flex;
+    gap: 25px;
+}
+
+
+.time-block {
+    text-align: center;
+}
+
+.title {
+    display: block;
+    color: #fff;
+    font-size: 18px;
+    margin-bottom: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+
+.box {
+    padding: 25px 30px;
+    border-radius: 15px;
+    font-size: 38px;
+    color: #fff;
+    font-weight: 900;
+    width: 130px;
+
+    background: linear-gradient(135deg, #ff6a00, #ee0979);
+    box-shadow: 0px 0px 15px rgba(255, 255, 255, 0.6);
+    animation: glow 3s infinite alternate;
+}
+
+
+#day {
+    width: 160px;
+}
+
+@keyframes glow {
+    0% {
+        box-shadow: 0px 0px 10px #ff00ee;
+    }
+
+    100% {
+        box-shadow: 0px 0px 25px #7bfff6;
+    }
+}
+
+
+@media (max-width: 900px) {
+    .clock-container {
+        gap: 15px;
+    }
+
+    .box {
+        width: 110px;
+        font-size: 32px;
+        padding: 20px 25px;
+    }
+
+    #day {
+        width: 130px;
+        font-size: 27px;
+    }
+
+    .title {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 600px) {
+    .clock-container {
+        flex-wrap: wrap;
+        gap: 15px;
+        justify-content: center;
+    }
+
+    .time-block {
+        width: 45%;
+    }
+
+    .box {
+        width: 100%;
+        font-size: 30px;
+        padding: 18px 0;
+    }
+
+    #day {
+        font-size: 25px;
+        width: 100%;
+    }
+
+    .title {
+        font-size: 14px;
+        margin-bottom: 6px;
+        letter-spacing: 1px;
+    }
+}
+
+
+@media (max-width: 400px) {
+    .time-block {
+        width: 100%;
+    }
+
+    .box {
+        font-size: 26px;
+        padding: 16px 0;
+    }
+
+    #day {
+        font-size: 22px;
+    }
 }

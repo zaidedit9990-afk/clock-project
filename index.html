@@ -1,19 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Clock Project</title>
-
+    <title>Stylish Clock</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <div class="clock-box">
-        <h1 id="clock">00:00:00</h1>
+    <div class="clock-container">
+
+        <div class="time-block">
+            <span class="title">HOURS</span>
+            <div class="box" id="hours">00</div>
+        </div>
+
+        <div class="time-block">
+            <span class="title">MINUTES</span>
+            <div class="box" id="minutes">00</div>
+        </div>
+
+        <div class="time-block">
+            <span class="title">SECONDS</span>
+            <div class="box" id="seconds">00</div>
+        </div>
+
+        <div class="time-block">
+            <span class="title">DAY</span>
+            <div class="box" id="day">DAY</div>
+        </div>
+
     </div>
-    
+
     <script src="app.js"></script>
 </body>
+
 </html>

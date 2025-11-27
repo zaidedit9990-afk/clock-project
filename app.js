@@ -1,21 +1,17 @@
 function showTime() {
-
     let time = new Date();
+
     let hours = time.getHours();
     let minutes = time.getMinutes();
     let sec = time.getSeconds();
+    let days = ["Sun", "Mon", "Tues", "Wednes", "Thurs", "Fri", "Sat"];
 
-    let amPm = (hours >= 12) ? "PM" : "AM";
-
-    hours = (hours % 12) || 12;
-
-
-    h = (hours < 10) ? "0" + hours : hours;
-    m = (minutes < 10) ? "0" + minutes : minutes;
-    s = (sec < 10) ? "0" + sec : sec;
-
-    document.getElementById("clock").innerHTML = `${hours}:${minutes}:${sec} ${amPm}`;
+    document.getElementById("hours").textContent = (hours < 10 ? "0" : "") + hours;
+    document.getElementById("minutes").textContent = (minutes < 10 ? "0" : "") + minutes;
+    document.getElementById("seconds").textContent = (sec < 10 ? "0" : "") + sec;
+    document.getElementById("day").textContent = days[time.getDay()];
 
     setTimeout(showTime, 1000);
 }
+
 showTime();
